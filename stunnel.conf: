@@ -1,0 +1,6 @@
+pid = /tmp/stunnel.pid
+foreground = yes
+[tidb]
+client = yes
+accept = 127.0.0.1:3306
+connect = gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000
