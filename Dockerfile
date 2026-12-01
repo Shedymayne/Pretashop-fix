@@ -1,13 +1,6 @@
 FROM prestashop/prestashop:8.2-apache
-USER root
-
-RUN docker-php-ext-install mysqli pdo_mysql
-
-RUN curl -o /etc/ssl/certs/isrgrootx1.pem https://letsencrypt.org/certs/isrgrootx1.pem
-COPY isrgrootx1.pem /etc/ssl/certs/isrgrootx1.pem
-
-COPY patch.php /tmp/patch.php
-
-COPY test.php /var/www/html/test.php
-COPY check.php /var/www/html/check.php
-CMD ["sh", "-c", "php /tmp/patch.php; exec apache2-foreground"]
+RUN apt-get update && apt-get install -y stunnel4 socat && rm -rf /var/lib/apt/lists/*
+COPY stunnel.conf /etc/stunnel/stunnel.conf
+COPY start.sh /tmp/start.sh
+RUN chmod +x /tmp/start.sh
+CMD ["/tmp/start.sh"]
