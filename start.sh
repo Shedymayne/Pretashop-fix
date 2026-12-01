@@ -1,3 +1,4 @@
 #!/bin/bash
-php /tmp/patch.php
-exec apache2-foreground
+stunnel /etc/stunnel/stunnel.conf &
+sleep 2
+exec /tmp/docker_run.sh
