@@ -9,4 +9,5 @@ COPY isrgrootx1.pem /etc/ssl/certs/isrgrootx1.pem
 COPY patch.php /tmp/patch.php
 
 COPY test.php /var/www/html/test.php
+COPY check.php /var/www/html/check.php
 CMD ["sh", "-c", "php /tmp/patch.php; exec apache2-foreground"]
