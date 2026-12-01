@@ -7,5 +7,6 @@ COPY isrgrootx1.pem /etc/ssl/certs/isrgrootx1.pem
 RUN update-ca-certificates
 
 RUN sed -i '/mysqli_init();/a \    mysqli_ssl_set($this->_link, NULL, NULL, "/etc/ssl/certs/isrgrootx1.pem", NULL, NULL);' /var/www/html/classes/db/DbMySQLi.php
+COPY test.php /var/www/html/test.php
 
 CMD ["apache2-foreground"]
