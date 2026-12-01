@@ -1,12 +1,13 @@
 FROM prestashop/prestashop:8.2-apache
+USER root
 
-RUN sed -i 's/^MinProtocol =.*/MinProtocol = TLSv1.0/' /etc/ssl/openssl.cnf && sed -i 's/^CipherString =.*/CipherString = DEFAULT@SECLEVEL=1/' /etc/ssl/openssl.cnf
+RUN docker-php-ext-install mysqli pdo_mysql
 
+RUN curl -o /etc/ssl/certs/isrgrootx1.pem https://letsencrypt.org/certs/isrgrootx1.pem
 COPY isrgrootx1.pem /etc/ssl/certs/isrgrootx1.pem
 
-RUN update-ca-certificates
+# Fix for TiDB SSL
+RUN sed -i "s/\$this->link = @mysqli_connect/\$this->link = @mysqli_connect/" /var/www/html/classes/db/DbMySQLi.php || true
 
-RUN sed -i '/mysqli_init();/a \    mysqli_ssl_set($this->_link, NULL, NULL, "/etc/ssl/certs/isrgrootx1.pem", NULL, NULL);' /var/www/html/classes/db/DbMySQLi.php
 COPY test.php /var/www/html/test.php
-
 CMD ["apache2-foreground"]
